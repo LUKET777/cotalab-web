@@ -34,7 +34,9 @@ function Painel() {
   return (
     <div className="casca">
       <aside>
-        <strong className="marca">CotaLab</strong>
+        <strong className="marca">
+          Cota<span>Lab</span>
+        </strong>
         <nav>
           <NavLink to="/" end>
             Dashboard

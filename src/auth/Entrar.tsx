@@ -33,7 +33,9 @@ export function Entrar() {
   return (
     <main className="entrar">
       <form className="cartao" onSubmit={aoEnviar}>
-        <h1>CotaLab</h1>
+        <h1 className="marca">
+          Cota<span>Lab</span>
+        </h1>
         <p className="rotulo">Backoffice de um fundo fictício</p>
         <Campo rotulo="E-mail">
           <input

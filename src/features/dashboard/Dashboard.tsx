@@ -1,10 +1,12 @@
 import { lazy, Suspense, useState } from "react";
+import { Link } from "react-router";
+import type { Tipos } from "../../api/cliente";
 import { useCotas, useRentabilidade } from "../../api/consultas";
 import { Estado } from "../../components/Estado";
-import { Indicador } from "../../components/Indicador";
 import { useFundo } from "../../components/Layout";
 import { data, moeda, percentual, valorCota } from "../../lib/formato";
 import { Assistente } from "../assistente/Assistente";
+import { Composicao } from "./Composicao";
 import { PERIODOS, serieDoPeriodo, type NomeDoPeriodo } from "./serie";
 
 // a biblioteca de gráfico é pesada: só baixa quando o dashboard abre
@@ -18,7 +20,12 @@ export function Dashboard() {
 
   return (
     <>
-      <h1>Dashboard</h1>
+      <header>
+        <h1>{fundo.nome}</h1>
+        <Link className="botao-destaque" to="/boletas">
+          Nova boleta
+        </Link>
+      </header>
       <Estado
         consulta={cotas}
         vazio={(d) => d.length === 0}
@@ -26,26 +33,32 @@ export function Dashboard() {
       >
         {(serie) => {
           const ultima = serie[serie.length - 1];
-          const mes = rentabilidade.data?.no_mes;
+          const r = rentabilidade.data;
           return (
             <>
-              <div className="indicadores">
-                <Indicador
-                  titulo="Patrimônio líquido"
-                  valor={moeda(ultima.pl)}
-                  detalhe={`em ${data(ultima.data)}`}
-                />
-                <Indicador titulo="Cota" valor={valorCota(ultima.valor_cota)} />
-                <Indicador
-                  titulo="Rentabilidade no mês"
-                  valor={percentual(mes?.fundo)}
-                  detalhe={`CDI: ${percentual(mes?.cdi)}`}
-                />
-                <Indicador
-                  titulo="Acumulada"
-                  valor={percentual(rentabilidade.data?.acumulado?.fundo)}
-                  detalhe={`CDI: ${percentual(rentabilidade.data?.acumulado?.cdi)}`}
-                />
+              <div className="resumo">
+                <section className="cartao destaque" aria-label="Valor da cota">
+                  <span className="rotulo">Valor da cota em {data(ultima.data)}</span>
+                  <div className="cota">{valorCota(ultima.valor_cota)}</div>
+                  <div className="numeros">
+                    <div>
+                      <span>Patrimônio líquido</span>
+                      <strong>{moeda(ultima.pl)}</strong>
+                    </div>
+                    <div>
+                      <span>Acumulada</span>
+                      <strong>{percentual(r?.acumulado?.fundo)}</strong>
+                    </div>
+                    <div>
+                      <span>CDI no período</span>
+                      <strong>{percentual(r?.acumulado?.cdi)}</strong>
+                    </div>
+                  </div>
+                </section>
+                <div className="lateral">
+                  <Retorno titulo="No mês" periodo={r?.no_mes} />
+                  <Retorno titulo="12 meses" periodo={r?.doze_meses} />
+                </div>
               </div>
               <section className="cartao">
                 <div className="cabecalho">
@@ -70,7 +83,27 @@ export function Dashboard() {
           );
         }}
       </Estado>
+      <Composicao fundoId={fundo.id} />
       <Assistente fundoId={fundo.id} />
     </>
+  );
+}
+
+function Retorno({
+  titulo,
+  periodo,
+}: {
+  titulo: string;
+  periodo: Tipos["RentabilidadeResponse"]["no_mes"] | undefined;
+}) {
+  const negativo = Number(periodo?.fundo) < 0;
+  return (
+    <div className="cartao indicador">
+      <span className="rotulo">{titulo}</span>
+      <strong className={negativo ? "negativo" : "positivo"}>
+        {percentual(periodo?.fundo)}
+      </strong>
+      <span className="rotulo">CDI {percentual(periodo?.cdi)}</span>
+    </div>
   );
 }

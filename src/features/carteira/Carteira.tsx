@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import type { Tipos } from "../../api/cliente";
 import { useAtivos, useCarteira, useGravar } from "../../api/consultas";
 import { Campo } from "../../components/Campo";
+import { Indicador } from "../../components/Indicador";
 import { Estado } from "../../components/Estado";
 import { useFundo } from "../../components/Layout";
 import { Tabela, type Coluna } from "../../components/Tabela";
@@ -70,11 +71,12 @@ export function Carteira() {
           ];
           return (
             <>
+              <div className="indicadores">
+                <Indicador destaque titulo="Patrimônio líquido" valor={moeda(dados.pl)} />
+                <Indicador titulo="Em ativos" valor={moeda(emAtivos)} />
+                <Indicador titulo="Caixa" valor={moeda(dados.caixa)} />
+              </div>
               <Tabela colunas={colunas} linhas={dados.itens} chave={(i) => i.ativo_id} />
-              <p>
-                Caixa: <strong>{moeda(dados.caixa)}</strong> · PL:{" "}
-                <strong>{moeda(dados.pl)}</strong>
-              </p>
             </>
           );
         }}
