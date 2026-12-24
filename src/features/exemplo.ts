@@ -42,3 +42,11 @@ export const CARTEIRA = {
   caixa: "31000",
   pl: "130000",
 };
+
+export const COTAS = [
+  { data: "2026-12-07", pl: "100000", valor_cota: "1.00000000", cdi_acumulado: "0" },
+  { data: "2026-12-08", pl: "101000", valor_cota: "1.01000000", cdi_acumulado: "0.045" },
+  { data: "2026-12-09", pl: "126000", valor_cota: "1.05000000", cdi_acumulado: "0.090" },
+  { data: "2026-12-10", pl: "132000", valor_cota: "1.10000000", cdi_acumulado: "0.135" },
+  { data: "2026-12-11", pl: "130000", valor_cota: "1.08333333", cdi_acumulado: "0.180" },
+];
