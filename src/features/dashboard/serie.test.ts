@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { separarEventos } from "../assistente/sse";
 import { serieDoPeriodo } from "./serie";
 
 const cota = (data: string, valor_cota: string, cdi: string) => ({
@@ -22,5 +23,15 @@ describe("série do gráfico", () => {
     expect(serie[0].fundo).toBe(0);
     expect(serie[1].fundo).toBeCloseTo(10);
     expect(serie[1].cdi).toBeCloseTo(10);
+  });
+});
+
+describe("streaming do assistente", () => {
+  it("guarda o evento que chegou pela metade", () => {
+    const { eventos, resto } = separarEventos(
+      'data: {"tipo":"texto","texto":"a"}\n\ndata: {"ti',
+    );
+    expect(eventos).toEqual([{ tipo: "texto", texto: "a" }]);
+    expect(resto).toBe('data: {"ti');
   });
 });

@@ -4,6 +4,7 @@ import { Estado } from "../../components/Estado";
 import { Indicador } from "../../components/Indicador";
 import { useFundo } from "../../components/Layout";
 import { data, moeda, percentual, valorCota } from "../../lib/formato";
+import { Assistente } from "../assistente/Assistente";
 import { PERIODOS, serieDoPeriodo, type NomeDoPeriodo } from "./serie";
 
 // a biblioteca de gráfico é pesada: só baixa quando o dashboard abre
@@ -69,6 +70,7 @@ export function Dashboard() {
           );
         }}
       </Estado>
+      <Assistente fundoId={fundo.id} />
     </>
   );
 }
