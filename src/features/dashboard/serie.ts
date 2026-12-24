@@ -1,10 +1,10 @@
-type Cota = { data: string; valor_cota: string; cdi_acumulado?: string | null };
+import type { Tipos } from "../../api/cliente";
 
 export const PERIODOS = { "1M": 1, "6M": 6, "12M": 12 } as const;
 export type NomeDoPeriodo = keyof typeof PERIODOS;
 
 /** Recorta o período e recomeça cota e CDI em 0% no primeiro dia dele. */
-export function serieDoPeriodo(cotas: Cota[], periodo: NomeDoPeriodo) {
+export function serieDoPeriodo(cotas: Tipos["CotaResponse"][], periodo: NomeDoPeriodo) {
   const ultima = cotas.at(-1);
   if (!ultima) return [];
   const corte = new Date(`${ultima.data}T00:00:00Z`);
