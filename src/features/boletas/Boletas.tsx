@@ -7,6 +7,7 @@ import { useFundo } from "../../components/Layout";
 import { Tabela } from "../../components/Tabela";
 import { data, hoje, moeda, numero, paraApi } from "../../lib/formato";
 import { FormularioBoleta } from "./FormularioBoleta";
+import { ImportarNota } from "./ImportarNota";
 
 export function Boletas() {
   const fundo = useFundo();
@@ -37,6 +38,7 @@ export function Boletas() {
         </Estado>
         <Movimentar fundoId={fundo.id} />
       </div>
+      <ImportarNota fundoId={fundo.id} />
 
       <h2>Operações lançadas</h2>
       <Estado
