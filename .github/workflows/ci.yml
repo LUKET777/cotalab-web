@@ -1,0 +1,57 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  e2e:
+    needs: testes
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: cota
+          POSTGRES_PASSWORD: cota-ci
+          POSTGRES_DB: cota
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      POSTGRES_USER: cota
+      POSTGRES_PASSWORD: cota-ci
+      POSTGRES_DB: cota
+      JWT_SEGREDO: segredo-apenas-do-ci-000000000000000000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: LUKET777/cotalab-api
+          path: api
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt && alembic upgrade head
+        working-directory: api
+      - run: uvicorn app.main:app --port 8000 &
+        working-directory: api
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: npm run e2e
