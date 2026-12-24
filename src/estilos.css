@@ -1,0 +1,248 @@
+:root {
+  color-scheme: light dark;
+  --fundo: #f5f5f3;
+  --superficie: #ffffff;
+  --texto: #191919;
+  --texto-2: #666666;
+  --grade: #e3e3e0;
+  --destaque: #1b64be;
+  --erro: #c22f30;
+  --serie-1: #257de0;
+  --serie-2: #f47230;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #101010;
+    --superficie: #191919;
+    --texto: #efefef;
+    --texto-2: #9c9c9c;
+    --grade: #333333;
+    --destaque: #6aabf1;
+    --erro: #eb6263;
+    --serie-1: #338ced;
+    --serie-2: #e76624;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem;
+}
+h3 {
+  font-size: 1rem;
+}
+.casca {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  min-height: 100vh;
+}
+aside {
+  background: var(--superficie);
+  border-right: 1px solid var(--grade);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.marca {
+  font-size: 1.2rem;
+}
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+nav a {
+  color: var(--texto);
+  text-decoration: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+}
+nav a.active {
+  background: var(--destaque);
+  color: var(--superficie);
+}
+main {
+  padding: 1.25rem;
+  min-width: 0;
+}
+header {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.cartao {
+  background: var(--superficie);
+  border: 1px solid var(--grade);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.indicador {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.indicador strong {
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
+.rotulo {
+  color: var(--texto-2);
+  font-size: 0.85rem;
+}
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.duas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+input,
+select,
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--superficie);
+  border: 1px solid var(--grade);
+  border-radius: 6px;
+  padding: 0.45rem 0.7rem;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button[aria-pressed="true"],
+button.principal {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: var(--superficie);
+}
+button.link {
+  border: 0;
+  background: none;
+  text-decoration: underline;
+}
+button.ordenar {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+.linha {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.linha input {
+  flex: 1;
+  min-width: 12rem;
+}
+.rolagem {
+  overflow-x: auto;
+  max-height: 70vh;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--grade);
+  white-space: nowrap;
+}
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+tfoot td {
+  font-weight: 600;
+}
+.mensagem-erro,
+.erro p {
+  color: var(--erro);
+}
+.vazio {
+  text-align: center;
+  color: var(--texto-2);
+}
+.resposta {
+  white-space: pre-wrap;
+}
+pre {
+  overflow-x: auto;
+  background: var(--fundo);
+  padding: 0.5rem;
+  border-radius: 6px;
+  max-height: 12rem;
+}
+.esqueleto {
+  height: 1rem;
+  border-radius: 4px;
+  background: var(--grade);
+  margin: 0.5rem 0;
+  animation: pulsar 1.2s infinite alternate;
+}
+.esqueleto.curto {
+  width: 60%;
+}
+.esqueleto.alto {
+  height: 300px;
+}
+@keyframes pulsar {
+  to {
+    opacity: 0.4;
+  }
+}
+.entrar {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+.entrar form {
+  width: min(360px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
