@@ -1,8 +1,9 @@
 import {
+  Area,
   CartesianGrid,
+  ComposedChart,
   Legend,
   Line,
-  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -14,7 +15,7 @@ import type { serieDoPeriodo } from "./serie";
 export default function Grafico({ serie }: { serie: ReturnType<typeof serieDoPeriodo> }) {
   return (
     <ResponsiveContainer width="100%" height={300}>
-      <LineChart data={serie} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+      <ComposedChart data={serie} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
         <CartesianGrid stroke="var(--grade)" vertical={false} />
         <XAxis
           dataKey="data"
@@ -37,8 +38,10 @@ export default function Grafico({ serie }: { serie: ReturnType<typeof serieDoPer
         <Legend
           formatter={(nome) => <span style={{ color: "var(--texto)" }}>{nome}</span>}
         />
-        <Line
+        <Area
           dataKey="fundo"
+          fill="var(--serie-1)"
+          fillOpacity={0.1}
           name="Cota do fundo"
           stroke="var(--serie-1)"
           strokeWidth={2}
@@ -49,9 +52,10 @@ export default function Grafico({ serie }: { serie: ReturnType<typeof serieDoPer
           name="CDI"
           stroke="var(--serie-2)"
           strokeWidth={2}
+          strokeDasharray="6 5"
           dot={false}
         />
-      </LineChart>
+      </ComposedChart>
     </ResponsiveContainer>
   );
 }
