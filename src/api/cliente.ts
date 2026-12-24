@@ -3,6 +3,11 @@ import type { components } from "./esquema";
 export type Tipos = components["schemas"];
 export const API_URL: string = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
+const CHAVE = "cotalab.token";
+export const lerToken = () => sessionStorage.getItem(CHAVE);
+export const salvarToken = (token: string | null) =>
+  token ? sessionStorage.setItem(CHAVE, token) : sessionStorage.removeItem(CHAVE);
+
 export class ErroApi extends Error {
   constructor(
     mensagem: string,
@@ -16,6 +21,8 @@ type ErroDeCampo = { campo: string; mensagem: string };
 
 export async function pedir(caminho: string, opcoes: RequestInit = {}) {
   const cabecalhos = new Headers(opcoes.headers);
+  const token = lerToken();
+  if (token) cabecalhos.set("Authorization", `Bearer ${token}`);
   if (typeof opcoes.body === "string") cabecalhos.set("Content-Type", "application/json");
 
   let resposta: Response;
@@ -27,6 +34,10 @@ export async function pedir(caminho: string, opcoes: RequestInit = {}) {
   }
   if (resposta.ok) return resposta;
 
+  if (resposta.status === 401 && token) {
+    salvarToken(null);
+    window.location.assign("/entrar");
+  }
   const corpo = await resposta.json().catch(() => null);
   const detalhe: string | ErroDeCampo[] | undefined = corpo?.detail;
   const mensagem = Array.isArray(detalhe)

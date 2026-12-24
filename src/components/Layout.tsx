@@ -1,24 +1,34 @@
 import { useState } from "react";
-import { NavLink, Outlet, useOutletContext } from "react-router";
-import { type Tipos } from "../api/cliente";
+import { useQueryClient } from "@tanstack/react-query";
+import { Navigate, NavLink, Outlet, useNavigate, useOutletContext } from "react-router";
+import { lerToken, salvarToken, type Tipos } from "../api/cliente";
 import { useFundos, useGravar } from "../api/consultas";
 import { Estado } from "./Estado";
 
 export const useFundo = () => useOutletContext<Tipos["FundoResponse"]>();
 
 export function Layout() {
+  if (!lerToken()) return <Navigate to="/entrar" replace />;
   return <Painel />;
 }
 
 function Painel() {
   const fundos = useFundos();
   const criar = useGravar<Tipos["FundoCreate"]>("/fundos");
+  const cache = useQueryClient();
+  const navegar = useNavigate();
   const [escolhido, setEscolhido] = useState<number | null>(null);
   const fundo = fundos.data?.find((f) => f.id === escolhido) ?? fundos.data?.at(-1);
 
   function novoFundo() {
     const nome = window.prompt("Nome do novo fundo");
     if (nome?.trim()) criar.mutate({ nome: nome.trim() });
+  }
+
+  function sair() {
+    salvarToken(null);
+    cache.clear();
+    navegar("/entrar");
   }
 
   return (
@@ -33,6 +43,9 @@ function Painel() {
           <NavLink to="/boletas">Boletas</NavLink>
           <NavLink to="/historico">Histórico</NavLink>
         </nav>
+        <button className="link" onClick={sair}>
+          Sair
+        </button>
       </aside>
       <main>
         <header>
